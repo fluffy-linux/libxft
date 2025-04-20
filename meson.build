@@ -30,7 +30,7 @@
 project(
   'libXft',
   'c',
-  version: '2.3.8',
+  version: '2.3.9',
   license: 'HPND-sell-variant',
   license_files: 'COPYING',
   meson_version: '>= 1.1.0',
