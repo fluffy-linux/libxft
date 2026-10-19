@@ -179,7 +179,7 @@ _XftSharpGlyphRgba (XftDraw	*draw,
 {
     CARD32	    *srcLine = glyph->bitmap, *src, bits;
     int		    width = glyph->metrics.width;
-    int		    stride = ((width + 3) & ~3);
+    int		    stride = width;
     int		    height = glyph->metrics.height;
     int		    w;
     int		    xspan, lenspan;
