@@ -22,6 +22,7 @@
  */
 
 #include "xftint.h"
+#include FT_TRUETYPE_TABLES_H
 
 _X_HIDDEN FT_Library  _XftFTlibrary;
 
@@ -360,6 +361,48 @@ XftUnlockFace (XftFont *public)
 {
     XftFontInt	*font = (XftFontInt *) public;
     _XftUnlockFile (font->info.file);
+}
+
+_X_EXPORT int
+XftFontCapHeight (Display *dpy _X_UNUSED, XftFont *public)
+{
+    XftFontInt	*font = (XftFontInt *) public;
+
+    return font->cap_height;
+}
+
+static int
+_XftFaceCapHeight (FT_Face face, FT_Matrix *matrix, int ascent)
+{
+    TT_OS2  *os2;
+    FT_Pos  cap_height;
+
+    os2 = (TT_OS2 *) FT_Get_Sfnt_Table (face, FT_SFNT_OS2);
+    /*
+     * A zero sCapHeight means the table predates version 2, and the top
+     * of 'H' is the cap height
+     */
+    if (os2 && os2->sCapHeight > 0)
+	cap_height = FT_MulFix (os2->sCapHeight, face->size->metrics.y_scale);
+    else if (!FT_Load_Char (face, 'H', FT_LOAD_DEFAULT))
+	cap_height = face->glyph->metrics.horiBearingY;
+    else
+	return ascent;
+
+    if (matrix)
+    {
+	FT_Vector   vector;
+
+	vector.x = 0;
+	vector.y = cap_height;
+	FT_Vector_Transform (&vector, matrix);
+	cap_height = vector.y;
+    }
+    cap_height >>= 6;
+    /* the ascent is a usable, if approximate, cap height */
+    if (cap_height < 0 || cap_height > ascent)
+	return ascent;
+    return (int) cap_height;
 }
 
 static FcBool
@@ -955,6 +998,9 @@ XftFontOpenInfo (Display	*dpy,
     font->public.ascent = ascent;
     font->public.descent = descent;
     font->public.height = height;
+    font->cap_height = _XftFaceCapHeight (face,
+					 fi->transform ? &fi->matrix : NULL,
+					 ascent);
 
     if (fi->char_width)
 	font->public.max_advance_width = fi->char_width;
