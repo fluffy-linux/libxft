@@ -384,7 +384,8 @@ _XftFaceCapHeight (FT_Face face, FT_Matrix *matrix, int ascent)
      */
     if (os2 && os2->sCapHeight > 0)
 	cap_height = FT_MulFix (os2->sCapHeight, face->size->metrics.y_scale);
-    else if (!FT_Load_Char (face, 'H', FT_LOAD_DEFAULT))
+    else if (FT_Get_Char_Index (face, 'H') &&
+	     !FT_Load_Char (face, 'H', FT_LOAD_DEFAULT))
 	cap_height = face->glyph->metrics.horiBearingY;
     else
 	return ascent;
