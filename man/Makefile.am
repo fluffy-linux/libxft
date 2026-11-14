@@ -43,6 +43,7 @@ Xft_shadows =				\
 	XftDrawStringUtf16		\
 	XftDrawStringUtf8		\
 	XftDrawVisual			\
+	XftFontCapHeight		\
 	XftFontCheckGlyph		\
 	XftFontClose			\
 	XftFontCopy			\

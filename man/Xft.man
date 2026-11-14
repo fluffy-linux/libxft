@@ -1719,6 +1719,46 @@ and when cleaning up on failure in
 .BR XftFontInfoCreate ()
 and
 .BR XftFontOpenPattern ().
+.PS
+\fBint\fP \fBXftFontCapHeight\fP (
+	\fBDisplay\fP	*\fIdpy\fP,
+	\fBXftFont\fP	*\fIpub\fP);
+.PE
+.BR XftFontCapHeight ()
+returns the cap height of the font
+.I pub
+in pixels,
+that is, the distance from the baseline to the top of flat-topped
+capital letters.
+This is the metric to use when centering a line of text vertically,
+because the midpoint between the
+.B ascent
+and
+.B descent
+fields also includes room for diacritics and other tall glyphs,
+which places the text above the visual center.
+.IP
+.B Xft
+uses the
+.B sCapHeight
+field of the font's
+.B OS/2
+table when the font provides it.
+Otherwise it measures the height of the
+.BR \*(``H\*(''
+glyph,
+and if that is not possible either,
+it returns the font's
+.B ascent
+as an approximation.
+The value is computed once, when the font is opened,
+and is never a failure code:
+a result of zero means that the font has no cap height in pixels
+at the current size.
+.IP
+The
+.I dpy
+parameter is unused.
 .\" *************************************************************************
 .SH DEBUGGING
 .B Xft
