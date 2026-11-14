@@ -154,6 +154,10 @@ typedef struct _XftFontInt {
     XftFontInfo		info;		/* Data from pattern */
     int			ref;		/* reference count */
     /*
+     * Metrics computed once at font open time
+     */
+    int			cap_height;	/* cap height, in pixels */
+    /*
      * Per-glyph information, indexed by glyph ID
      * This array follows the font in memory
      */
