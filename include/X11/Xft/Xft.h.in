@@ -351,6 +351,9 @@ XftLockFace (XftFont *pub);
 void
 XftUnlockFace (XftFont *pub);
 
+int
+XftFontCapHeight (Display *dpy, XftFont *pub);
+
 XftFontInfo *
 XftFontInfoCreate (Display *dpy, _Xconst FcPattern *pattern);
 
