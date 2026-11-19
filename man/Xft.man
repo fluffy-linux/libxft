@@ -1721,7 +1721,6 @@ and
 .BR XftFontOpenPattern ().
 .PS
 \fBint\fP \fBXftFontCapHeight\fP (
-	\fBDisplay\fP	*\fIdpy\fP,
 	\fBXftFont\fP	*\fIpub\fP);
 .PE
 .BR XftFontCapHeight ()
@@ -1755,10 +1754,6 @@ The value is computed once, when the font is opened,
 and is never a failure code:
 a result of zero means that the font has no cap height in pixels
 at the current size.
-.IP
-The
-.I dpy
-parameter is unused.
 .\" *************************************************************************
 .SH DEBUGGING
 .B Xft

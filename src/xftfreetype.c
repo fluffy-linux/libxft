@@ -364,7 +364,7 @@ XftUnlockFace (XftFont *public)
 }
 
 _X_EXPORT int
-XftFontCapHeight (Display *dpy _X_UNUSED, XftFont *public)
+XftFontCapHeight (XftFont *public)
 {
     XftFontInt	*font = (XftFontInt *) public;
 
