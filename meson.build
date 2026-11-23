@@ -123,6 +123,7 @@ lib = library(
                  dep_xproto],
   sources: xft_h,
   version: xft_version,
+  darwin_versions: [ '6.0.0', '6.7.0' ],
   install: true,
 )
 
