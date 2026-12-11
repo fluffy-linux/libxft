@@ -60,7 +60,7 @@ _XftDrawScreen (Display *dpy, Drawable drawable, Visual *visual)
 	}
     }
     /*
-     * Otherwise, as the server for the drawable geometry and find
+     * Otherwise, ask the server for the drawable geometry and find
      * the screen from the root window.
      * This takes a round trip.
      */
